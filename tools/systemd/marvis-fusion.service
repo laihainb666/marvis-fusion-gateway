@@ -1,0 +1,20 @@
+[Unit]
+Description=Marvis Fusion Gateway (Python 极客网关) v2.7
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__INSTALL_DIR__
+ExecStart=/usr/bin/python3 __INSTALL_DIR__/server.py
+Environment=PORT=18800
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=2
+StartLimitIntervalSec=0
+# 续航加固：崩溃秒拉起 + 内存上限自动重启兜底
+MemoryMax=1536M
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

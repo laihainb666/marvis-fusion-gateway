@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- v2.7 macOS launchd：崩溃自动重启。安装：
+     cp tools/launchd/com.marvis.fusion.plist ~/Library/LaunchAgents/
+     修改 __INSTALL_DIR__ 为实际目录后：launchctl load -w ~/Library/LaunchAgents/com.marvis.fusion.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.marvis.fusion</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>__INSTALL_DIR__/server.py</string>
+  </array>
+  <key>WorkingDirectory</key><string>__INSTALL_DIR__</string>
+  <key>EnvironmentVariables</key>
+  <dict><key>PORT</key><string>18800</string><key>PYTHONUNBUFFERED</key><string>1</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>2</integer>
+  <key>StandardOutPath</key><string>__INSTALL_DIR__/data/launchd.out.log</string>
+  <key>StandardErrorPath</key><string>__INSTALL_DIR__/data/launchd.err.log</string>
+</dict>
+</plist>
