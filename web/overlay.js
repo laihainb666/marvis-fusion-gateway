@@ -91,7 +91,7 @@
     '<div id="ovToasts"></div>',
     '<div id="ovToastMini"></div>',
     '<div id="ovMask"><div class="ov-panel" role="dialog" aria-label="极客悬浮面板">',
-    '  <div class="ov-head"><h3>极客悬浮窗</h3><span class="ov-mut" id="ovVer">v2.7</span><button class="ov-x" id="ovClose">✕</button></div>',
+    '  <div class="ov-head"><h3>极客悬浮窗</h3><span class="ov-mut" id="ovVer">v2.8</span><button class="ov-x" id="ovClose">✕</button></div>',
     '  <div class="ov-tabs" id="ovTabs"><button class="ov-tab on" data-ot="home">总览</button><button class="ov-tab" data-ot="notif">通知 <span id="ovNotifCnt"></span></button><button class="ov-tab" data-ot="pref">悬浮与保活</button></div>',
     '  <div class="ov-body" id="ovBody"></div>',
     '</div></div>',
@@ -246,7 +246,7 @@
     var brs = (ST.res && ST.res.breakers) || [];
     var gate = (ST.res && ST.res.gate) || {};
     var html = '';
-    html += '<div class="ov-card"><div class="ov-between"><div><b style="font-size:15px">Fusion 网关 ' + esc(ka.version || 'v2.7') + '</b><div class="ov-mut">' + (ST.online ? ('已守护 ' + fmtUptime(ka.uptimeSec || 0) + ' · RSS ' + (ka.rssMb || 0) + ' MB · 线程 ' + (ka.threads || 0)) : '与网关失联，心跳重试中…') + '</div></div><span class="ov-dot" style="width:10px;height:10px;border-radius:50%;background:' + (ST.online ? '#2ecc71' : '#999') + '"></span></div></div>';
+    html += '<div class="ov-card"><div class="ov-between"><div><b style="font-size:15px">Fusion 网关 ' + esc(ka.version || 'v2.8') + '</b><div class="ov-mut">' + (ST.online ? ('已守护 ' + fmtUptime(ka.uptimeSec || 0) + ' · RSS ' + (ka.rssMb || 0) + ' MB · 线程 ' + (ka.threads || 0)) : '与网关失联，心跳重试中…') + '</div></div><span class="ov-dot" style="width:10px;height:10px;border-radius:50%;background:' + (ST.online ? '#2ecc71' : '#999') + '"></span></div></div>';
     html += '<div class="ov-kpi">' + kpi('请求总数', tot.requests != null ? tot.requests : '-') + kpi('成功率', tot.successRate != null ? tot.successRate + '%' : '-') + kpi('首字 P50', lat.p50 ? lat.p50 + 'ms' : '-') + '</div>';
     html += '<div class="ov-kpi">' + kpi('P95 首字', lat.p95 ? lat.p95 + 'ms' : '-') + kpi('回退次数', tot.fallback != null ? tot.fallback : 0) + kpi('在途/峰值', (gate.active != null ? gate.active : (ka.activeRequests || 0)) + '/' + (gate.peak != null ? gate.peak : (ka.peakRequests || 0))) + '</div>';
     html += '<div class="ov-card"><div class="ov-between" style="margin-bottom:6px"><b>特级防熔断</b><span class="ov-mut">' + (brs.length ? brs.length + ' 个模型在冷却' : '全部健康') + '</span></div>';
