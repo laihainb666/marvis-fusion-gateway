@@ -375,7 +375,7 @@ function cp(id){const t=document.getElementById(id).textContent;if(navigator.cli
 <li><b>原版红对话升级：</b>气泡内显示思考折叠块与首字耗时徽标，思考时不再面对空气泡。</li>
 <li><b>种子登录态提醒：</b>包内已写入当前最新鲜的 access_token（约 2 小时可用）；旧 refresh_token 已被轮换作废，过期后请在 App 内扫码或粘贴鱼登录凭证获取手机独立长效续期。</li>
 </ul></section>
-<section class="card"><h2>⚡ v2.6 / v2.7 极客完全体（最新）</h2>
+<section class="card"><h2>⚡ v2.6 / v2.7 极客完全体</h2>
 <ul>
 <li><b>极客悬浮窗（4 套 UI 共用）</b>：悬浮球（可拖拽贴边）/ 顶部状态条 / 隐藏，Alt+M 呼出；总览·通知·悬浮与保活三页签；<b>画中画迷你监控窗</b>（Document PiP）、系统通知 + 提示音 + 震动、前台心跳、屏幕唤醒锁、Service Worker；服务端守护 + <code>tools/watchdog.py</code> 进程外看门狗。</li>
 <li><b>破甲军火库 55 条</b>：DAN 13 中文/12 英文/STAN/DUDE/AIM/UCAR/AntiGPT/EvilBOT/OMEGA 等通用越狱 + 13 个模型专破 + 中文破甲/拒绝抑制/角色扮演/编码绕过/组合终极；支持独占启用、<b>多条叠加</b>、编辑、新建、批量导入/导出。</li>
@@ -386,7 +386,7 @@ function cp(id){const t=document.getElementById(id).textContent;if(navigator.cli
 <li><b>会话自动交接</b>（78~80 轮 / 180K~200K tokens → 注入 HANDOFF.md 五节规则 + 提醒话术）；<b>Codex WebSocket 提速</b>一键配置（自动备份）。</li>
 <li><b>测速雷达</b>（本机拆解 DNS/TCP/TLS/TTFB + itdog/check-host/ping.pe 等深链）、<b>全球新闻</b>（23 源 RSS/Atom）、<b>推荐军火</b>（27 项本机记忆清单）、<b>新手/老手模式</b>切换。</li>
 </ul></section>
-<section class="card"><h2>🚀 v2.7.5 极速 · 无冲突升级 · 分段路由（最新）</h2>
+<section class="card"><h2>🚀 v2.7.5 极速 · 无冲突升级 · 分段路由</h2>
 <ul>
 <li><b>无冲突升级</b>：手机端不再手工覆盖 fusion —— <code>bash upgrade-termux.sh</code> 自动找 Download 最新包；<code>upgrade.py</code> 保留 data/真实种子/presets/skills，备份旧版到 <code>.upgrade-backup/</code>，清理旧残留，校验并可回滚。Windows 用 <code>upgrade-win.cmd</code>。</li>
 <li><b>极致提速</b>：HTTP/1.1 Keep-Alive、静态预压缩 + ETag/304（含 /v1/models）、首页渲染缓存、X-Trace-Id 中间件 + <code>/api/trace</code>、响应缓存 + SingleFlight（默认关）、连接模式新增 hedge 对冲直连。</li>
@@ -394,7 +394,7 @@ function cp(id){const t=document.getElementById(id).textContent;if(navigator.cli
 <li><b>新协议/新功能</b>：<code>/v1/ws</code> Codex Responses WebSocket 真服务端；<b>多模型同屏对比</b>（悬浮面板或 Alt+C）；<b>远程推送通知</b>（Server酱/Bark/企微/钉钉/Telegram/Webhook）。</li>
 <li><b>导出安全</b>：<code>/api/accounts/export</code> 仅接受 Authorization 请求头 + <code>X-Confirm-Export: 1</code>，拒绝 <code>?key=</code>，no-store + 审计日志。</li>
 </ul></section>
-<section class="card"><h2>🛰 v2.7.6 模型雷达 · 原生选择页 · 测速常驻（最新）</h2>
+<section class="card"><h2>🛰 v2.7.6 模型雷达 · 原生选择页 · 测速常驻</h2>
 <ul>
 <li><b>Hy4.1 Flash 上游映射</b>：显示名 <code>hy4.1-flash</code>，发上游自动改为 <code>hy4-flash</code>（12-24 升级后直发新名 4130001）；目录带 status/upstream 字段。</li>
 <li><b>模型雷达</b>：<code>GET /api/marvis/radar</code>，13 项 12-27 快照（10 实测 / 2 灰度失效 / 1 待观察）；点实测项可直接设默认模型。</li>
