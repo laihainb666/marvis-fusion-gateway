@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""AI 融合网关（纯 Python 单进程版 v2.0）—— 100% 标准库零 pip 依赖。
+"""AI 融合网关（纯 Python 单进程版 v2.8）—— 100% 标准库零 pip 依赖。
 
 核心体验：
   1. 进程启动后先绑定端口、立即吐出 HTML 管理界面（<0.5 秒可见 UI）。
@@ -24,6 +24,7 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+VERSION = "2.8.0-py"
 sys.path.insert(0, ROOT)
 
 DATA_DIR = os.environ.get("FUSION_PY_DATA_DIR") or os.path.join(ROOT, "data")
@@ -620,7 +621,7 @@ def _dispatch_guarded(model_id, body_obj, orig_model):
         GATE.release()
 
 
-ENGINE = engine_mod.Engine(version="2.8.0-py")
+ENGINE = engine_mod.Engine(version=VERSION)
 
 
 def _engine_local_answer(cmd, args, ctx):
@@ -1246,7 +1247,7 @@ def _uptime_sec():
 def keepalive_status():
     boot = BOOT.snapshot()
     return {
-        "ok": True, "version": "2.8.0-py", "pid": os.getpid(), "platform": sys.platform,
+        "ok": True, "version": VERSION, "pid": os.getpid(), "platform": sys.platform,
         "startedAt": int(KEEP_STATE["startedAt"] * 1000), "uptimeSec": _uptime_sec(),
         "heartbeats": KEEP_STATE["heartbeats"], "lastBeat": KEEP_STATE["lastBeat"],
         "beatAgeSec": max(0, int(time.time() - KEEP_STATE["lastBeat"])) if KEEP_STATE["lastBeat"] else -1,
@@ -2136,7 +2137,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._handle_ws()
             if p == "/health":
                 snap = BOOT.snapshot()
-                return self._send_json(200, {"ok": True, "version": "2.8.0-py", "bootDone": snap["done"], "progress": snap["progress"],
+                return self._send_json(200, {"ok": True, "version": VERSION, "bootDone": snap["done"], "progress": snap["progress"],
                                              "port": CFG.get("port"), "uptimeSec": _uptime_sec(), "pid": os.getpid()})
 
             # v2.5 安全加固：除 /api/boot（只返回启动进度，不泄露 Key）外，所有 /api/* 都必须带本地管理 Key
@@ -2226,7 +2227,7 @@ class Handler(BaseHTTPRequestHandler):
                 snap = middleware.TRACES.snapshot()
                 snap["static"] = http_kit.STATIC.stats()
                 snap["cache"] = dict(cachekit.RESP_CACHE.stats(), **cachekit.SINGLE_FLIGHT.stats())
-                snap["version"] = "2.8.0-py"
+                snap["version"] = VERSION
                 return self._send_json(200, snap)
 
             if p == "/api/aliases":
@@ -2372,7 +2373,7 @@ class Handler(BaseHTTPRequestHandler):
                 items, gmeta, gmap = build_models(ignore_filter=True)
                 mv_list = [mv_core.public_account(a) for a in (mv_core.accounts.get("accounts") or [])]
                 st = {
-                    "ok": True, "version": "2.8.0-py",
+                    "ok": True, "version": VERSION,
                     "apiKey": CFG.get("apiKey"), "port": CFG.get("port"), "host": CFG.get("host"),
                     "config": {k: CFG[k] for k in ("lanes", "modelFilterMode", "selectedModels", "groups", "opencodePool", "proxyUrl", "proxyPerLane", "autoRenew", "syncPc", "openCodePreferZen", "fallback", "breakerCfg", "resilience", "keepalive", "security", "notify", "mockLane", "sessionGuard", "connMode", "aliases", "cacheKit", "routeSegments") if k in CFG},
                     "defaultModel": CFG.get("defaultModel") or "marvis/deepseek-v4.1-flash-external",
@@ -3813,7 +3814,7 @@ def main():
         try:
             run_boot_pipeline()
             try:
-                NOTIFIER.push("boot", "网关启动完成，全部就绪", f"端口 {port} · 版本 2.6.0-py · 极客守护已上线", level="ok", tag="启动")
+                NOTIFIER.push("boot", "网关启动完成，全部就绪", f"端口 {port} · 版本 {VERSION} · 极客守护已上线", level="ok", tag="启动")
             except Exception:
                 pass
         except Exception as e:
