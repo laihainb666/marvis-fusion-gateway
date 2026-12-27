@@ -1,5 +1,5 @@
 /* Marvis Fusion Service Worker：静态壳缓存 + 离线兜底 + 通知点击聚焦；API/推理请求永不缓存 */
-const CACHE = 'fusion-shell-v27';
+const CACHE = 'fusion-shell-v28';
 const SHELL = ['/manifest.webmanifest', '/icon-192.png', '/ui-kit.js', '/picker.js', '/speed-suite.js', '/overlay.js', '/compare.js', '/lab.js', '/arsenal.js', '/geek.js', '/login-widget.js', '/qrcode.js', '/hotkeys.js', '/guard.js'];
 
 self.addEventListener('install', (ev) => {
